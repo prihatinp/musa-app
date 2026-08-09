@@ -1,7 +1,7 @@
 // =====================================================================
 // KONFIGURASI: ganti dengan URL Web App Apps Script Anda (.../exec)
 // =====================================================================
-const MUSA_API_URL = "PASTE_URL_APPS_SCRIPT_ANDA_DI_SINI";
+const MUSA_API_URL = "https://script.google.com/macros/s/AKfycbwH2TJxaq-6tfOFJMLfFMbRqaM1ro0a-t2vs-mbKm0yx0rodVMeRqMgjsCk6TK_-p7onA/exec";
 
 const Musa = (function () {
 
