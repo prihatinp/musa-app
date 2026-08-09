@@ -14,17 +14,18 @@
 <nav class="musa-topbar">
   <div class="d-flex align-items-center">
     <button id="btnSidebarToggle" class="btn btn-link text-white d-lg-none me-2"><i class="bi bi-list fs-3"></i></button>
-    <div class="musa-brand">
-      <span class="brand-musashi">MUSASHI</span>
-      <span class="brand-tagline">Power to Value</span>
+    <div class="logo-chip">
+      <img src="img/logo-musashi.png" alt="Musashi" class="logo-musashi-img">
     </div>
   </div>
   <div class="musa-brand-center d-none d-md-flex">
-    <span class="brand-musa">MUSA <span class="version-badge">v2.0</span></span>
+    <span class="brand-musa">MUSA <span class="version-badge">v1.0</span></span>
     <span class="brand-sub">Musashi Utility &amp; Service Assistant</span>
   </div>
   <div class="d-flex align-items-center gap-2">
-    <span class="badge-gfb d-none d-sm-inline-flex"><i class="bi bi-check2-circle"></i> Go Far Beyond</span>
+    <div class="logo-chip d-none d-sm-flex">
+      <img src="img/logo-gfb.png" alt="Go Far Beyond" class="logo-gfb-img">
+    </div>
     <div class="musa-user-chip" id="userChip"><i class="bi bi-person-circle"></i> <span id="userNameLabel">...</span></div>
   </div>
 </nav>
@@ -52,7 +53,7 @@
       <a class="nav-link" data-page="admin" href="#"><i class="bi bi-shield-lock"></i> Administration</a>
     </nav>
     <div class="sidebar-footer">
-      <div class="small text-white-50">MUSA v2.0</div>
+      <div class="small text-white-50">MUSA v1.0</div>
       <div class="small fw-semibold gfb-text">Go Far Beyond</div>
     </div>
   </aside>
@@ -61,7 +62,16 @@
   <main class="musa-main">
 
     <section class="musa-page active" id="page-dashboard">
-      <div class="page-header"><h3>Dashboard</h3><p class="text-muted">Keeping machines running. Supporting people.</p></div>
+      <div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+          <h3>Dashboard</h3>
+          <p class="text-muted mb-0">Keeping machines running. Supporting people.</p>
+        </div>
+        <div class="dashboard-brand-strip">
+          <img src="img/logo-musashi.png" alt="Musashi" class="db-logo-musashi">
+          <img src="img/logo-gfb.png" alt="Go Far Beyond" class="db-logo-gfb">
+        </div>
+      </div>
       <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-journal-text"></i><div><div class="stat-num" id="statDocs">0</div><div class="stat-label">Dokumen</div></div></div></div>
         <div class="col-6 col-lg-3"><div class="stat-card"><i class="bi bi-gear-wide-connected"></i><div><div class="stat-num" id="statMachines">0</div><div class="stat-label">Mesin</div></div></div></div>
