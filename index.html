@@ -145,6 +145,13 @@
         <div class="face-status mb-3" id="faceStatusVoice">Klik tombol untuk bicara</div>
         <button class="btn-voice-main" id="btnVoiceMain" onclick="Musa.toggleVoice()"><i class="bi bi-mic-fill"></i></button>
         <div class="mt-3 text-muted small">🎤 Start Talking</div>
+        <div class="voice-picker">
+          <label class="form-label small">Suara MUSA (Text-to-Speech)</label>
+          <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <select class="form-select form-select-sm" id="voiceSelect" style="max-width:280px" onchange="Musa.saveVoiceChoice()"></select>
+            <button class="btn btn-sm btn-musa-outline" onclick="Musa.testVoice()"><i class="bi bi-volume-up"></i> Tes Suara</button>
+          </div>
+        </div>
         <div class="voice-transcript-box" id="voiceTranscript">Transkrip percakapan akan tampil di sini...</div>
       </div>
     </section>

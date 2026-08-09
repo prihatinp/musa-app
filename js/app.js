@@ -40,6 +40,10 @@ const Musa = (function () {
     setFaceState('idle');
     setFaceState('idle', true);
     initSpeechRecognition();
+    loadVoices();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
     loadUserThenStart();
   }
 
@@ -223,11 +227,76 @@ const Musa = (function () {
     }, false);
   }
 
+  // ============ PEMILIHAN SUARA TTS ============
+  let availableVoices = [];
+
+  function loadVoices() {
+    if (!window.speechSynthesis) return;
+    availableVoices = window.speechSynthesis.getVoices();
+    if (!availableVoices.length) return; // belum siap, akan dipanggil ulang oleh onvoiceschanged
+    populateVoiceSelect();
+  }
+
+  function populateVoiceSelect() {
+    const sel = document.getElementById('voiceSelect');
+    if (!sel) return;
+    // Prioritaskan suara Bahasa Indonesia, tapi tetap tampilkan semua sebagai cadangan
+    // (banyak perangkat cuma punya 1 suara id-ID, jadi opsi lain tetap berguna).
+    const idVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+    const otherVoices = availableVoices.filter(v => !(v.lang && v.lang.toLowerCase().startsWith('id')));
+    const ordered = idVoices.concat(otherVoices);
+
+    sel.innerHTML = ordered.map(v =>
+      '<option value="' + v.voiceURI + '">' + v.name + ' (' + v.lang + ')' + (guessGender(v.name) ? ' · ' + guessGender(v.name) : '') + '</option>'
+    ).join('');
+
+    const saved = localStorage.getItem('musa_voice_uri');
+    if (saved && ordered.some(v => v.voiceURI === saved)) {
+      sel.value = saved;
+    } else {
+      // Coba tebak & pilih otomatis suara laki-laki Indonesia kalau tersedia
+      const maleId = idVoices.find(v => guessGender(v.name) === 'Laki-laki');
+      if (maleId) sel.value = maleId.voiceURI;
+    }
+  }
+
+  // Web Speech API tidak punya field gender resmi, jadi ditebak dari nama suara
+  // (nama umum yang dipakai Windows/Edge/Google/Apple untuk suara Indonesia & suara umum lain).
+  function guessGender(name) {
+    const n = name.toLowerCase();
+    const male = ['ardi', 'male', 'pria', 'david', 'daniel', 'james', 'alex', 'tom', 'fred', 'oliver', 'ryan', 'george', 'mark', 'guy'];
+    const female = ['gadis', 'female', 'wanita', 'putri', 'siti', 'samantha', 'susan', 'karen', 'zira', 'victoria', 'moira', 'tessa', 'kate'];
+    if (male.some(m => n.indexOf(m) !== -1)) return 'Laki-laki';
+    if (female.some(f => n.indexOf(f) !== -1)) return 'Perempuan';
+    return '';
+  }
+
+  function saveVoiceChoice() {
+    const sel = document.getElementById('voiceSelect');
+    if (sel && sel.value) localStorage.setItem('musa_voice_uri', sel.value);
+  }
+
+  function testVoice() {
+    speak('Halo, saya MUSA. Ini contoh suara yang akan saya pakai untuk menjawab Anda.', true);
+  }
+
+  function getSelectedVoice() {
+    const uri = localStorage.getItem('musa_voice_uri');
+    if (!uri) return null;
+    return availableVoices.find(v => v.voiceURI === uri) || null;
+  }
+
   function speak(text, isVoicePage) {
     if (!window.speechSynthesis) { setFaceState('happy', isVoicePage); return; }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'id-ID';
+    const chosen = getSelectedVoice();
+    if (chosen) {
+      utter.voice = chosen;
+      utter.lang = chosen.lang;
+    } else {
+      utter.lang = 'id-ID';
+    }
     utter.rate = 1.0;
     setFaceState('speaking', isVoicePage);
     utter.onend = () => setFaceState('happy', isVoicePage);
@@ -488,7 +557,8 @@ const Musa = (function () {
 
   return {
     init, goTo, sendChat, clearChat, toggleQuickVoice, toggleVoice, uploadFiles, searchDocs, openDoc, deleteDoc,
-    addMachine, deleteMachine, addMaintenance, deleteMaintenance, updateRole, deleteUser, saveSettings, saveUserName
+    addMachine, deleteMachine, addMaintenance, deleteMaintenance, updateRole, deleteUser, saveSettings, saveUserName,
+    saveVoiceChoice, testVoice
   };
 })();
 
